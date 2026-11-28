@@ -1,4 +1,4 @@
-const C='collector-v5',T='collector-tiles',
+const C='collector-v6',T='collector-tiles',
 F=['./','index.html','donnees.json','manifest.webmanifest','icon-192.png','icon-512.png'],
 X=['https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css','https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js','pr.json','lineaire.json'],
 NO=['nominatim.openstreetmap.org','data.geopf.fr','api-adresse.data.gouv.fr','geo.api.gouv.fr'];
