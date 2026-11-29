@@ -18,7 +18,7 @@ button,.btn{font:inherit;border:0;border-radius:8px;padding:10px 14px;background
 button.s,.btn.s{background:var(--s);color:var(--t)}button.o{background:var(--o);color:var(--t)}button.d{background:#c0392b}
 main{max-width:900px;margin:0 auto;padding:12px 12px 90px}
 .card{background:var(--c);border:1px solid var(--l);border-radius:10px;padding:12px;margin-bottom:10px}
-.ch{cursor:pointer;position:relative;padding-right:26px;-webkit-tap-highlight-color:transparent}.chv{position:absolute;right:4px;top:0;color:var(--m);font-size:1.1rem;transition:transform .15s}.card.open .chv{transform:rotate(90deg)}.card:not(.open) .a{display:none}
+.fh{cursor:pointer;position:relative;padding-right:26px;-webkit-tap-highlight-color:transparent}.fhv{position:absolute;right:4px;top:0;color:var(--m);font-size:1.1rem;transition:transform .15s}.card.open .fhv{transform:rotate(90deg)}.card:not(.open) .a{display:none}
 summary{font-weight:600;cursor:pointer;color:var(--b)}details[open]>summary{margin-bottom:10px}
 .r{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:8px}
 label.f{display:flex;flex-direction:column;font-size:.8rem;color:var(--m);gap:2px}
@@ -184,7 +184,7 @@ function open_(f){orig=f.photos||[];added=[];cur={...f,photos:[...orig]};fill(f)
 function neu(){const d=new Date();   // site, commune, RD… vides : renseignés par la position
  open_({id:crypto.randomUUID?crypto.randomUUID():Date.now()+'',cree:d.toISOString(),site:'',numero:'',dDebut:nowL(),date_fiche:nowL().slice(0,10)})}
 const OPEN=new Set(),isO=f=>OPEN.has(String(f.id));
-const card=f=>`<div class="card${isO(f)?' open':''}"><div class="ch" data-t="${f.id}" role="button" tabindex="0" aria-expanded="${isO(f)}"><span class="chv">▸</span><b>Fiche n°${esc(f.numero||'?')} · ${fmt(f.dDebut||f.cree)}</b><br>${esc([f.commune,f.rd&&f.rd+(f.pr?' PR '+f.pr:'')+(f.abs?' +'+f.abs:'')].filter(Boolean).join(' · '))}
+const card=f=>`<div class="card${isO(f)?' open':''}"><div class="fh" data-t="${f.id}" role="button" tabindex="0" aria-expanded="${isO(f)}"><span class="fhv">▸</span><b>Fiche n°${esc(f.numero||'?')} · ${fmt(f.dDebut||f.cree)}</b><br>${esc([f.commune,f.rd&&f.rd+(f.pr?' PR '+f.pr:'')+(f.abs?' +'+f.abs:'')].filter(Boolean).join(' · '))}
  <div class="m">${esc([...(f.incident||[]),...(f.typeacc||[]),...(f.circulation||[])].join(', '))} ${f.lat?'📍':'· sans GPS'} ${(f.photos||[]).length?'· 📷'+f.photos.length:''}</div></div>
  <div class="a"><button class="s" data-a="e" data-i="${f.id}">Modifier</button>${f.lat&&f.lon?`<button class="o" data-a="g" data-i="${f.id}">🧭 Guidage</button>`:''}<button class="s" data-a="s" data-i="${f.id}">📤 Envoyer</button><button class="s" data-a="p" data-i="${f.id}">📄 PDF</button><button class="s" data-a="c" data-i="${f.id}">Dupliquer</button><button class="d" data-a="x" data-i="${f.id}">Supprimer</button></div></div>`;
 function renderList(){const q=$('#q').value.toLowerCase();
@@ -402,8 +402,8 @@ $('#save').onclick=()=>{const o={...cur,...read()};Object.assign(o,der(o));o.maj
  if(!o.numero)o.numero=fiches.filter(x=>x.id!=o.id&&x.site==o.site&&new Date(x.cree).toDateString()==new Date(o.cree).toDateString()).length+1;   // n° du jour attribué à l'enregistrement
  const i=fiches.findIndex(x=>x.id==o.id);i<0?fiches.push(o):fiches[i]=o;orig.filter(id=>!(o.photos||[]).includes(id)).forEach(delPh);added=[];save();show('list');toast('Fiche enregistrée')};
 const tg=h=>{const id=h.dataset.t;OPEN.has(id)?OPEN.delete(id):OPEN.add(id);h.closest('.card').classList.toggle('open',OPEN.has(id));h.setAttribute('aria-expanded',OPEN.has(id))};
-$('#L').onkeydown=e=>{const h=e.target.closest('.ch');if(h&&(e.key=='Enter'||e.key==' ')){e.preventDefault();tg(h)}};
-$('#L').onclick=e=>{const h=e.target.closest('.ch');if(h)return tg(h);const b=e.target.closest('button');if(!b)return;const f=fiches.find(x=>x.id==b.dataset.i);if(!f)return;
+$('#L').onkeydown=e=>{const h=e.target.closest('.fh');if(h&&(e.key=='Enter'||e.key==' ')){e.preventDefault();tg(h)}};
+$('#L').onclick=e=>{const h=e.target.closest('.fh');if(h)return tg(h);const b=e.target.closest('button');if(!b)return;const f=fiches.find(x=>x.id==b.dataset.i);if(!f)return;
  if(b.dataset.a=='g')return nav(f.lat,f.lon);
  if(b.dataset.a=='s')return chooseSend(f);
  if(b.dataset.a=='p')return preview(f);
