@@ -182,7 +182,8 @@ function fill(f){F.reset();F.site.value=f.site||'';popC();ensOpt(F.rd,f.rd);F.rd
 function show(v){$('#lv').hidden=v!='list';$('#fv').hidden=v!='form';$('#new').hidden=v!='list';$('#xo').hidden=v!='list';$('#back').hidden=v!='form';if(v=='list')renderList()}
 function open_(f){orig=f.photos||[];added=[];cur={...f,photos:[...orig]};fill(f);syncDt();autoRd=false;autoLd=false;LR=null;LRS=[];lseq++;pendCom=false;$('#locst').textContent='';$('#localt').innerHTML='';calc();drawPh();show('form');scrollTo(0,0)}
 function neu(){const d=new Date();   // site, commune, RD… vides : renseignés par la position
- open_({id:crypto.randomUUID?crypto.randomUUID():Date.now()+'',cree:d.toISOString(),site:'',numero:'',dDebut:nowL(),date_fiche:nowL().slice(0,10)})}
+ open_({id:crypto.randomUUID?crypto.randomUUID():Date.now()+'',cree:d.toISOString(),site:'',numero:'',dDebut:nowL(),date_fiche:nowL().slice(0,10)});
+ document.querySelectorAll('#fv details').forEach(x=>x.open=false)}   // nouvelle fiche : tous les panneaux repliés
 const OPEN=new Set(),isO=f=>OPEN.has(String(f.id));
 const card=f=>`<div class="card${isO(f)?' open':''}"><div class="fh" data-t="${f.id}" role="button" tabindex="0" aria-expanded="${isO(f)}"><span class="fhv">▸</span><b>Fiche n°${esc(f.numero||'?')} · ${fmt(f.dDebut||f.cree)}</b><br>${esc([f.commune,f.rd&&f.rd+(f.pr?' PR '+f.pr:'')+(f.abs?' +'+f.abs:'')].filter(Boolean).join(' · '))}
  <div class="m">${esc([...(f.incident||[]),...(f.typeacc||[]),...(f.circulation||[])].join(', '))} ${f.lat?'📍':'· sans GPS'} ${(f.photos||[]).length?'· 📷'+f.photos.length:''}</div></div>
