@@ -54,6 +54,7 @@ label.dt{grid-column:1/-1}.dt input[type=date]{flex:3}.dt input[type=time]{flex:
 #sh>div{background:var(--c);width:100%;max-width:520px;border-radius:14px 14px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));display:grid;gap:8px}
 #sh button{padding:14px}
 header #th,header #xo{padding:8px 11px;font-size:1.15rem;line-height:1;flex:none}
+#new{display:block;width:100%;margin-bottom:10px;padding:14px;font-weight:600;box-shadow:0 2px 6px #0003}#new:active{filter:brightness(1.1)}
 #mapb{display:block;width:100%;margin-top:10px;padding:14px;background:var(--b);color:#fff;font-weight:600;box-shadow:0 2px 6px #0003}#mapb:active{filter:brightness(1.15)}
 button[data-a=s]{background:#2e8b57;color:#fff;font-weight:600}[data-theme=dark] button[data-a=s]{background:#3a9d68}button[data-a=s]:active{filter:brightness(1.15)}
 .sh2{position:fixed;inset:0;z-index:24;background:#0008;display:flex;align-items:flex-end;justify-content:center}
@@ -61,7 +62,7 @@ button[data-a=s]{background:#2e8b57;color:#fff;font-weight:600}[data-theme=dark]
 .sh2 .hd{display:flex;align-items:center;gap:8px;margin-bottom:12px}.sh2 .hd b{flex:1;font-size:1.05rem}
 @media(max-width:420px){header{gap:6px;padding-left:10px;padding-right:10px}header h1{font-size:.9rem}}
 </style></head><body>
-<header><button id="th" class="s" type="button" aria-label="Basculer entre thème clair et sombre">🌙</button><h1 id="ttl">Collector · ATD SE</h1><button id="inst" class="s" hidden>⬇ Installer</button><button id="new" class="o">＋ Nouvelle fiche</button><button id="xo" class="s" type="button" aria-label="Export / sauvegarde" title="Export / sauvegarde">💾</button><button id="back" class="s" hidden>← Liste</button></header>
+<header><button id="th" class="s" type="button" aria-label="Basculer entre thème clair et sombre">🌙</button><h1 id="ttl">Collector · ATD SE</h1><button id="inst" class="s" hidden>⬇ Installer</button><button id="xo" class="s" type="button" aria-label="Export / sauvegarde" title="Export / sauvegarde">💾</button><button id="back" class="s" hidden>← Liste</button></header>
 <div id="ex" class="sh2" hidden><div role="dialog" aria-label="Export / sauvegarde">
  <div class="hd"><b>💾 Export / sauvegarde</b><button class="s cl" type="button" aria-label="Fermer">✕</button></div>
   <div class="r"><label class="f">Du<input id="d1" type="date"></label><label class="f">Au<input id="d2" type="date"></label></div>
@@ -71,6 +72,7 @@ button[data-a=s]{background:#2e8b57;color:#fff;font-weight:600}[data-theme=dark]
 </div></div>
 <main>
 <section id="lv">
+ <button id="new" class="o" type="button">＋ Nouvelle fiche</button>
  <div class="card"><input id="q" type="search" placeholder="Rechercher une fiche (commune, RD, incident…)" aria-label="Rechercher une fiche"><p class="m" id="cnt"></p><button id="mapb" class="s" type="button">🧭 Rechercher un lieu / guidage</button></div>
  <div id="L"></div>
  <p class="m" id="ver" style="text-align:center;margin:18px 0 0"></p>
