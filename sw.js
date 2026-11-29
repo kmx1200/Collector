@@ -1,4 +1,4 @@
-const C='collector-v6',T='collector-tiles',
+const V='2.3',C='collector-v7',T='collector-tiles',
 F=['./','index.html','donnees.json','manifest.webmanifest','icon-192.png','icon-512.png'],
 X=['https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css','https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js','pr.json','lineaire.json'],
 NO=['nominatim.openstreetmap.org','data.geopf.fr','api-adresse.data.gouv.fr','geo.api.gouv.fr'];
@@ -13,3 +13,4 @@ self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);
   const run=caches.open(C).then(async c=>{const m=await c.match(r),n=fetch(r).then(x=>{if(x.ok)c.put(r,x.clone());return x});return{m,n:n.catch(()=>m)}});
   e.respondWith(run.then(o=>o.m||o.n.then(x=>x||Response.error())));e.waitUntil(run.then(o=>o.n).catch(()=>{}));return}
  e.respondWith(fetch(r).then(n=>{if(n.ok){const c=n.clone();caches.open(C).then(x=>x.put(r,c))}return n}).catch(()=>caches.match(r)))});
+self.addEventListener('message',e=>{if(e.data==='version'&&e.ports[0])e.ports[0].postMessage(V)});

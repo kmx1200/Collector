@@ -34,7 +34,7 @@ label.dt{grid-column:1/-1}.dt input[type=date]{flex:3}.dt input[type=time]{flex:
 .m{color:var(--m);font-size:.85rem}.a{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin-top:8px}.a button,.a .btn{padding:9px 10px;text-align:center}.a>b{grid-column:1/-1}.a.loc{grid-template-columns:1fr;margin:0 0 8px}.a.loc button{padding:13px 14px}#localt{display:grid;gap:6px;margin:4px 0 8px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:var(--c);border-top:1px solid var(--l);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center}
 .bar button{flex:1;max-width:300px}
-#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1d2733;color:#fff;padding:8px 16px;border-radius:20px;z-index:9;font-size:.9rem}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#1d2733;color:#fff;padding:8px 16px;border-radius:20px;z-index:40;font-size:.9rem}
 
 #mo{position:fixed;inset:0;z-index:20;background:var(--c);display:flex;flex-direction:column}
 #mo .mt{display:flex;gap:6px;padding:calc(8px + env(safe-area-inset-top)) 8px 8px;background:var(--b)}#mo .mt form{flex:1;margin:0}
@@ -52,17 +52,24 @@ label.dt{grid-column:1/-1}.dt input[type=date]{flex:3}.dt input[type=time]{flex:
 #sh{position:fixed;inset:0;z-index:25;background:#0008;display:flex;align-items:flex-end;justify-content:center}
 #sh>div{background:var(--c);width:100%;max-width:520px;border-radius:14px 14px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));display:grid;gap:8px}
 #sh button{padding:14px}
+header #th,header #xo{padding:8px 11px;font-size:1.15rem;line-height:1;flex:none}
+#mapb{display:block;width:100%;margin-top:10px;padding:14px}
+.sh2{position:fixed;inset:0;z-index:24;background:#0008;display:flex;align-items:flex-end;justify-content:center}
+.sh2>div{background:var(--c);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:14px 14px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+.sh2 .hd{display:flex;align-items:center;gap:8px;margin-bottom:12px}.sh2 .hd b{flex:1;font-size:1.05rem}
+@media(max-width:420px){header{gap:6px;padding-left:10px;padding-right:10px}header h1{font-size:.9rem}}
 </style></head><body>
-<header><h1 id="ttl">Collector · ATD SE</h1><button id="inst" class="s" hidden>⬇ Installer</button><button id="new" class="o">＋ Nouvelle fiche</button><button id="back" class="s" hidden>← Liste</button><button id="th" class="s" type="button" aria-label="Basculer entre thème clair et sombre">🌙</button></header>
-<main>
-<section id="lv">
- <div class="card"><input id="q" type="search" placeholder="Rechercher (commune, RD, incident…)"><p class="m" id="cnt"></p><button id="mapb" class="s" type="button">🧭 Rechercher un lieu / guidage</button></div>
- <details class="card"><summary>Export / sauvegarde</summary>
+<header><button id="th" class="s" type="button" aria-label="Basculer entre thème clair et sombre">🌙</button><h1 id="ttl">Collector · ATD SE</h1><button id="inst" class="s" hidden>⬇ Installer</button><button id="new" class="o">＋ Nouvelle fiche</button><button id="xo" class="s" type="button" aria-label="Export / sauvegarde" title="Export / sauvegarde">💾</button><button id="back" class="s" hidden>← Liste</button></header>
+<div id="ex" class="sh2" hidden><div role="dialog" aria-label="Export / sauvegarde">
+ <div class="hd"><b>💾 Export / sauvegarde</b><button class="s cl" type="button" aria-label="Fermer">✕</button></div>
   <div class="r"><label class="f">Du<input id="d1" type="date"></label><label class="f">Au<input id="d2" type="date"></label></div>
   <div class="a"><button id="xq">Export plugin QGIS (fiches structurées)</button><button id="xg">Export QGIS (GeoJSON)</button><button id="xz">Export QGIS + photos (ZIP)</button><button id="xc">Export CSV</button><button id="xp">Export PDF</button><button id="xj" class="s">Sauvegarde JSON</button><label class="btn s">Importer JSON<input id="imp" type="file" accept=".json,.txt,application/json,text/plain" hidden></label></div>
   <div class="a" id="shr" hidden><b>Envoyer (WhatsApp, messagerie, e-mail…) :</b><button id="sg" class="s" type="button">📤 GeoJSON</button><button id="sc" class="s" type="button">📤 CSV</button><button id="sz" class="s" type="button">📤 ZIP QGIS</button><button id="sp" class="s" type="button">📤 PDF</button><button id="sj" class="s" type="button">📤 Sauvegarde</button></div>
   <p class="m">Plugin QGIS : fichier complet (tous les champs, photos incluses) à importer avec « Collector Import ». GeoJSON : points GPS (WGS84, EPSG:4326). CSV : colonnes Route / Cumul_Debut pour le référencement linéaire (LRS), plus lat/lon.</p>
- </details>
+</div></div>
+<main>
+<section id="lv">
+ <div class="card"><input id="q" type="search" placeholder="Rechercher une fiche (commune, RD, incident…)" aria-label="Rechercher une fiche"><p class="m" id="cnt"></p><button id="mapb" class="s" type="button">🧭 Rechercher un lieu / guidage</button></div>
  <div id="L"></div>
  <p class="m" id="ver" style="text-align:center;margin:18px 0 0"></p>
 </section>
@@ -170,7 +177,7 @@ function fill(f){F.reset();F.site.value=f.site||'';popC();ensOpt(F.rd,f.rd);F.rd
  for(const e of F.elements){if(!e.name||!(e.name in f))continue;
  if(e.type=='checkbox')e.checked=(f[e.name]||[]).includes(e.value);else if(e.type!='button')e.value=f[e.name]}}
 // --- navigation
-function show(v){$('#lv').hidden=v!='list';$('#fv').hidden=v!='form';$('#new').hidden=v!='list';$('#back').hidden=v!='form';if(v=='list')renderList()}
+function show(v){$('#lv').hidden=v!='list';$('#fv').hidden=v!='form';$('#new').hidden=v!='list';$('#xo').hidden=v!='list';$('#back').hidden=v!='form';if(v=='list')renderList()}
 function open_(f){orig=f.photos||[];added=[];cur={...f,photos:[...orig]};fill(f);syncDt();autoRd=false;autoLd=false;LR=null;LRS=[];lseq++;pendCom=false;$('#locst').textContent='';$('#localt').innerHTML='';calc();drawPh();show('form');scrollTo(0,0)}
 function neu(){const d=new Date();   // site, commune, RD… vides : renseignés par la position
  open_({id:crypto.randomUUID?crypto.randomUUID():Date.now()+'',cree:d.toISOString(),site:'',numero:'',dDebut:nowL(),date_fiche:nowL().slice(0,10)})}
@@ -419,6 +426,9 @@ const thb=$('#th'),tm=document.querySelector('meta[name=theme-color]'),root=docu
 function setTh(t,keep){root.dataset.theme=t;thb.textContent=t=='dark'?'☀️':'🌙';thb.title=t=='dark'?'Passer en mode clair':'Passer en mode sombre';
  tm.content=t=='dark'?'#0f2d4d':'#0b5394';if(keep)try{localStorage.mc_theme=t}catch(e){}}
 thb.onclick=()=>setTh(root.dataset.theme=='dark'?'light':'dark',1);setTh(root.dataset.theme||'light');
+// --- feuille Export / sauvegarde
+{const o=$('#ex');$('#xo').onclick=()=>{o.hidden=false};o.onclick=e=>{if(e.target===o||e.target.closest('.cl'))o.hidden=true}}
+addEventListener('keydown',e=>{if(e.key=='Escape')$('#ex').hidden=true});
 // --- installation (bouton masqué une fois installé)
 let dp;const inst=$('#inst'),mq=matchMedia('(display-mode: standalone)');
 const standalone=()=>mq.matches||navigator.standalone===true;
@@ -623,7 +633,7 @@ $('#sf').onsubmit=async e=>{e.preventDefault();const q=$('#sq').value.trim();if(
  catch(x){toast('Recherche impossible (hors connexion ?)')}};
 Promise.all([fetch('donnees.json').then(r=>r.json()),loadPh()]).then(([d])=>{D=d;build();renderList()});
 // --- version déployée (à incrémenter ici ET dans sw.js à chaque mise en ligne)
-const VER='2.2',vr=$('#ver');vr.textContent='Collector v'+VER;$('#ttl').textContent='Collector · ATD SE · v'+VER;
+const VER='2.3',vr=$('#ver');vr.textContent='Collector v'+VER;$('#ttl').textContent='Collector · ATD SE · v'+VER;
 if('serviceWorker'in navigator){navigator.serviceWorker.register('sw.js');
  navigator.serviceWorker.ready.then(r=>{const ch=new MessageChannel();ch.port1.onmessage=e=>{vr.textContent='Collector v'+VER+(e.data&&e.data!==VER?' · mise à jour v'+e.data+' en cours (rouvrez l’appli)':'')};if(r.active)r.active.postMessage('version',[ch.port2])})}
 navigator.storage?.persist?.();
